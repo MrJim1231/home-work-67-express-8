@@ -129,6 +129,16 @@ paths:
         "200":
           description: Список пользователей
 
+  /api/users/stats:
+    get:
+      summary: Статистика пользователей (Aggregation)
+      description: Группировка пользователей по ролям и подсчёт количества.
+      security:
+        - JwtCookieAuth: []
+      responses:
+        "200":
+          description: Статистика успешно получена
+
     post:
       summary: Создать пользователя
       security:
@@ -230,6 +240,16 @@ paths:
           description: Список статей
         "403":
           description: Нет прав доступа
+
+  /api/articles/cursor:
+    get:
+      summary: Получить список статей через Cursor (Streaming)
+      description: Демонстрация использования курсоров для эффективного перебора документов.
+      security:
+        - JwtCookieAuth: []
+      responses:
+        "200":
+          description: Поток данных JSON
 
     post:
       summary: Создать одну статью (insertOne)

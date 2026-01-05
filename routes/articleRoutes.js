@@ -10,6 +10,7 @@ const articleAccess = require("../middlewares/articleAccess");
 
 // Read
 router.get("/", jwtAuth, controller.getAll);
+router.get("/cursor", jwtAuth, controller.getAllCursor);
 router.get("/:articleId", jwtAuth, articleAccess, controller.getById);
 
 // Create

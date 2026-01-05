@@ -13,6 +13,38 @@ exports.getAll = async (req, res, next) => {
   }
 };
 
+// GET /articles/cursor
+// Demonstrates using a cursor to stream documents without loading them all into an array
+exports.getAllCursor = async (req, res, next) => {
+  try {
+    const cursor = Article.model.find().cursor();
+    
+    res.setHeader('Content-Type', 'application/json');
+    res.write('{"code": 200, "data": [');
+    
+    let isFirst = true;
+    
+    cursor.on('data', (doc) => {
+      if (!isFirst) {
+        res.write(',');
+      }
+      res.write(JSON.stringify(doc));
+      isFirst = false;
+    });
+    
+    cursor.on('end', () => {
+      res.write(']}');
+      res.end();
+    });
+    
+    cursor.on('error', (err) => {
+      next(err);
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 // GET /articles/:articleId
 exports.getById = async (req, res, next) => {
   try {

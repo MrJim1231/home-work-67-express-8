@@ -11,6 +11,33 @@ exports.getAll = async (req, res, next) => {
   }
 };
 
+// GET /users/stats
+// Demonstrates aggregation: grouping users by role and counting them
+exports.getStats = async (req, res, next) => {
+  try {
+    const stats = await User.model.aggregate([
+      {
+        $group: {
+          _id: "$role",
+          count: { $sum: 1 },
+          emails: { $push: "$email" }
+        }
+      },
+      {
+        $project: {
+          role: "$_id",
+          count: 1,
+          emails: 1,
+          _id: 0
+        }
+      }
+    ]);
+    res.json({ code: 200, data: stats });
+  } catch (error) {
+    next(error);
+  }
+};
+
 // GET /users/:userId
 exports.getById = async (req, res, next) => {
   try {

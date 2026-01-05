@@ -8,6 +8,7 @@ const validateUser = require("../middlewares/validateUser");
 // 🔐 Все маршруты /users защищены JWT
 
 router.get("/", jwtAuth, controller.getAll);
+router.get("/stats", jwtAuth, controller.getStats);
 router.get("/:userId", jwtAuth, controller.getById);
 router.post("/", jwtAuth, validateUser, controller.create);
 router.put("/:userId", jwtAuth, validateUser, controller.update);
